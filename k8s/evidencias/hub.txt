@@ -1,0 +1,51 @@
+NAME: jogo
+LAST DEPLOYED: Tue Dec 22 15:22:03 2026
+NAMESPACE: jogo
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NAME                          STATUS   ROLES                  AGE   VERSION
+k3d-heraldo-u2-hub-server-0   Ready    control-plane,master   5m    v1.31.5+k3s1
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-556f57c8cc-8zxsr    1/1     Running   0          2m34s
+pod/db-79c5c5765b-6d4nj         1/1     Running   0          2m34s
+pod/frontend-76c4559865-pvx8z   1/1     Running   0          2m34s
+
+NAME                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/pgdata   Bound    pvc-0c6343c3-a214-48d0-ad81-941c8f598c10   1Gi        RWO            local-path     <unset>                 2m34s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/backend    ClusterIP   10.43.167.177   <none>        5000/TCP   2m34s
+service/db         ClusterIP   10.43.99.6      <none>        5432/TCP   2m34s
+service/frontend   ClusterIP   10.43.184.223   <none>        80/TCP     2m34s
+NAME                        IMAGE
+backend-556f57c8cc-8zxsr    docker.io/heraldomoraes/gg-u2-backend@sha256:9a4a771b9dad1fe4935f16e7a6e2d78dd667d3c30d07d7775e9e40d7a6b30037
+db-79c5c5765b-6d4nj         docker.io/heraldomoraes/gg-u2-postgres@sha256:a21b89cba8b1d2fde2c32d6bf5b50d540ab370ac05e93dfc63ad36a8893341ae
+frontend-76c4559865-pvx8z   docker.io/heraldomoraes/gg-u2-frontend@sha256:bf59dd6b9347fbc8bf6f5ec14d1527898b6333ff212c183dd61ad8da99007056
+74s         Normal    Pulled                         pod/backend-556f57c8cc-8zxsr      Successfully pulled image "heraldomoraes/gg-u2-postgres:16-alpine-u2.1" in 1m20.1s (1m20.1s including waiting). Image size: 119012083 bytes.
+20s         Normal    Pulled                         pod/backend-556f57c8cc-8zxsr      Successfully pulled image "heraldomoraes/gg-u2-backend:2.0.1" in 32.253s (32.253s including waiting). Image size: 74262618 bytes.
+74s         Normal    Pulled                         pod/db-79c5c5765b-6d4nj           Successfully pulled image "heraldomoraes/gg-u2-postgres:16-alpine-u2.1" in 52.996s (52.996s including waiting). Image size: 119012083 bytes.
+117s        Normal    Pulled                         pod/frontend-76c4559865-pvx8z     Successfully pulled image "heraldomoraes/gg-u2-frontend:2.0.0" in 37.661s (37.662s including waiting). Image size: 26263520 bytes.
+{"status":"ok"}
+Partida n0DNn47l
+{"result":"Incorrect, but you gessed 0 letters in correct positions, 0 in wrong positions, of 5 letters"}
+{"result":"Correct"}
+{"status":"ok"}
+Partida wW0oPf7G
+{"result":"Incorrect, but you gessed 0 letters in correct positions, 0 in wrong positions, of 5 letters"}
+{"result":"Correct"}
+pod "db-79c5c5765b-6d4nj" deleted from jogo namespace
+Waiting for deployment "db" rollout to finish: 0 of 1 updated replicas are available...
+deployment "db" successfully rolled out
+{"result":"Correct"}
+Partida wW0oPf7G recuperada
+NAME                            READY   STATUS    RESTARTS      AGE
+pod/backend-556f57c8cc-8zxsr    1/1     Running   1 (18s ago)   3m12s
+pod/db-79c5c5765b-7tlbp         1/1     Running   0             24s
+pod/frontend-76c4559865-pvx8z   1/1     Running   0             3m12s
+
+NAME                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/pgdata   Bound    pvc-0c6343c3-a214-48d0-ad81-941c8f598c10   1Gi        RWO            local-path     <unset>                 3m12s
+
+NAME                                          REFERENCE            TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/backend   Deployment/backend   cpu: <unknown>/60%   1         4         1          3m12s

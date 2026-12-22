@@ -1,7 +1,7 @@
 images:
-  backend: gg-u2-backend:2.0.1
-  frontend: gg-u2-frontend:2.0.0
-  db: postgres:16-alpine
+  backend: heraldomoraes/gg-u2-backend:2.0.1
+  frontend: heraldomoraes/gg-u2-frontend:2.0.0
+  db: heraldomoraes/gg-u2-postgres:16-alpine-u2.1
 pullPolicy: IfNotPresent
 storage: 1Gi
 hpa:
