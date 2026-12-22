@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+spec:
+  selector: {app: db}
+  ports:
+    - port: 5432
+      targetPort: 5432
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+spec:
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: db}
+  template:
+    metadata:
+      labels: {app: db}
+    spec:
+      automountServiceAccountToken: false
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: pgdata}
+      containers:
+        - name: db
+          image: {{ .Values.images.db | quote }}
+          imagePullPolicy: {{ .Values.pullPolicy }}
+          ports:
+            - containerPort: 5432
+          resources: {{- toYaml .Values.resources.db | nindent 12 }}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+          env:
+            - {name: POSTGRES_DB, value: guess_game}
+            - {name: POSTGRES_USER, value: guess_game}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: guess-db, key: password}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          startupProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "guess_game", "-d", "guess_game"]
+            periodSeconds: 5
+            timeoutSeconds: 4
+            failureThreshold: 36
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "guess_game", "-d", "guess_game"]
+            periodSeconds: 5
+            timeoutSeconds: 4
+            failureThreshold: 2
+          livenessProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "guess_game", "-d", "guess_game"]
+            periodSeconds: 15
+            timeoutSeconds: 4
+            failureThreshold: 5

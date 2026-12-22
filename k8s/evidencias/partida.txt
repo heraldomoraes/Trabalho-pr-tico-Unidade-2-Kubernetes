@@ -1,0 +1,27 @@
+200
+{"status":"ok"}
+partida FGV1zEMJ
+Incorrect, but you gessed 0 letters in correct positions, 0 in wrong positions, of 5 letters
+Correct
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-774c7d6b55-dkwl6    1/1     Running   0          108s
+pod/db-645bf79465-mgg5c         1/1     Running   0          108s
+pod/frontend-54db5c876b-tn97g   1/1     Running   0          108s
+
+NAME                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/pgdata   Bound    pvc-2880347c-4d3e-4574-abfb-e5517aaaa88b   1Gi        RWO            local-path     <unset>                 108s
+
+NAME                                          REFERENCE            TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/backend   Deployment/backend   cpu: <unknown>/60%   1         4         1          108s
+pod "db-645bf79465-mgg5c" deleted from jogo namespace
+FGV1zEMJ após troca: Correct
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-774c7d6b55-dkwl6    1/1     Running   0          118s
+pod/db-645bf79465-rpdp5         1/1     Running   0          9s
+pod/frontend-54db5c876b-tn97g   1/1     Running   0          118s
+
+NAME                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/pgdata   Bound    pvc-2880347c-4d3e-4574-abfb-e5517aaaa88b   1Gi        RWO            local-path     <unset>                 119s
+
+NAME                                          REFERENCE            TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/backend   Deployment/backend   cpu: <unknown>/60%   1         4         1          119s

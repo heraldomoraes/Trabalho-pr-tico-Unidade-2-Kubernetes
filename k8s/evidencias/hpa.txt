@@ -1,0 +1,143 @@
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-dkwl6    2m           53Mi
+db-645bf79465-rpdp5         26m          24Mi
+frontend-54db5c876b-tn97g   1m           7Mi
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 4%/60%   1         4         1          5m50s
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 2%/60%   1         4         1          6m6s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-dkwl6    1m           53Mi
+db-645bf79465-rpdp5         18m          21Mi
+frontend-54db5c876b-tn97g   1m           7Mi
+NAME      REFERENCE            TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 156%/60%   1         4         1          6m22s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-dkwl6    98m          56Mi
+db-645bf79465-rpdp5         19m          22Mi
+frontend-54db5c876b-tn97g   251m         10Mi
+NAME      REFERENCE            TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 196%/60%   1         4         3          6m38s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-5dtxf    195m         56Mi
+backend-774c7d6b55-dkwl6    98m          56Mi
+backend-774c7d6b55-g65tm    171m         54Mi
+db-645bf79465-rpdp5         18m          25Mi
+frontend-54db5c876b-tn97g   250m         10Mi
+NAME      REFERENCE            TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 196%/60%   1         4         3          6m54s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-5dtxf    30m          56Mi
+backend-774c7d6b55-dkwl6    58m          55Mi
+backend-774c7d6b55-g65tm    41m          55Mi
+db-645bf79465-rpdp5         12m          25Mi
+frontend-54db5c876b-tn97g   250m         11Mi
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 86%/60%   1         4         3          7m11s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-5dtxf    30m          56Mi
+backend-774c7d6b55-dkwl6    31m          55Mi
+backend-774c7d6b55-g65tm    36m          54Mi
+db-645bf79465-rpdp5         24m          25Mi
+frontend-54db5c876b-tn97g   250m         10Mi
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 64%/60%   1         4         4          7m27s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-5dtxf    30m          56Mi
+backend-774c7d6b55-dkwl6    36m          55Mi
+backend-774c7d6b55-g65tm    32m          55Mi
+backend-774c7d6b55-rrk8v    311m         53Mi
+db-645bf79465-rpdp5         13m          26Mi
+frontend-54db5c876b-tn97g   250m         10Mi
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 65%/60%   1         4         4          7m45s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-5dtxf    4m           56Mi
+backend-774c7d6b55-dkwl6    17m          54Mi
+backend-774c7d6b55-g65tm    17m          54Mi
+backend-774c7d6b55-rrk8v    13m          52Mi
+db-645bf79465-rpdp5         13m          26Mi
+frontend-54db5c876b-tn97g   250m         10Mi
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 5%/60%   1         4         4          8m11s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-5dtxf    1m           56Mi
+backend-774c7d6b55-dkwl6    1m           54Mi
+backend-774c7d6b55-g65tm    1m           54Mi
+backend-774c7d6b55-rrk8v    3m           52Mi
+db-645bf79465-rpdp5         20m          27Mi
+frontend-54db5c876b-tn97g   1m           8Mi
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 4%/60%   1         4         4          8m32s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-5dtxf    2m           56Mi
+backend-774c7d6b55-dkwl6    1m           54Mi
+backend-774c7d6b55-g65tm    2m           54Mi
+backend-774c7d6b55-rrk8v    3m           52Mi
+db-645bf79465-rpdp5         22m          27Mi
+frontend-54db5c876b-tn97g   1m           7Mi
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 4%/60%   1         4         2          8m50s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-dkwl6    2m           55Mi
+db-645bf79465-rpdp5         20m          27Mi
+frontend-54db5c876b-tn97g   1m           7Mi
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 4%/60%   1         4         1          9m6s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-dkwl6    2m           54Mi
+db-645bf79465-rpdp5         22m          23Mi
+frontend-54db5c876b-tn97g   1m           7Mi
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 6%/60%   1         4         1          9m26s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-dkwl6    2m           55Mi
+db-645bf79465-rpdp5         18m          22Mi
+frontend-54db5c876b-tn97g   1m           7Mi
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 4%/60%   1         4         1          9m45s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-dkwl6    3m           54Mi
+db-645bf79465-rpdp5         19m          22Mi
+frontend-54db5c876b-tn97g   1m           7Mi
+Name:                                                  backend
+Namespace:                                             jogo
+Labels:                                                app.kubernetes.io/managed-by=Helm
+Annotations:                                           meta.helm.sh/release-name: jogo
+                                                       meta.helm.sh/release-namespace: jogo
+CreationTimestamp:                                     Tue, 22 Dec 2026 14:57:19 -0300
+Reference:                                             Deployment/backend
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  4% (2m) / 60%
+Min replicas:                                          1
+Max replicas:                                          4
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       1 current / 1 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Warning  FailedGetResourceMetric       8m1s (x6 over 9m32s)   horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  8m1s (x6 over 9m32s)   horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedGetResourceMetric       7m46s (x2 over 8m16s)  horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedComputeMetricsReplicas  7m46s (x2 over 8m16s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Normal   SuccessfulRescale             3m30s                  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             2m45s (x2 over 7m31s)  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             75s (x2 over 4m31s)    horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+  Normal   SuccessfulRescale             60s (x2 over 4m15s)    horizontal-pod-autoscaler  New size: 1; reason: All metrics below target

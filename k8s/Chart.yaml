@@ -1,0 +1,5 @@
+apiVersion: v2
+name: guess-game
+description: Guess Game • PUC Minas • Heraldo Moraes
+version: 2.0.1
+appVersion: "2.0.1"

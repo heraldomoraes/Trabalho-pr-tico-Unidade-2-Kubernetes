@@ -1,0 +1,20 @@
+images:
+  backend: gg-u2-backend:2.0.1
+  frontend: gg-u2-frontend:2.0.0
+  db: postgres:16-alpine
+pullPolicy: IfNotPresent
+storage: 1Gi
+hpa:
+  min: 1
+  max: 4
+  cpu: 60
+resources:
+  backend:
+    requests: {cpu: 50m, memory: 96Mi}
+    limits: {cpu: 500m, memory: 384Mi}
+  frontend:
+    requests: {cpu: 20m, memory: 16Mi}
+    limits: {cpu: 250m, memory: 96Mi}
+  db:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 512Mi}

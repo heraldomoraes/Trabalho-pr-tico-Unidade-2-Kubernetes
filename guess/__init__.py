@@ -8,7 +8,7 @@ import pathlib
 def create_app(config=None):
     app = Flask(__name__)
     app.config.from_prefixed_env()
-    print(app.config)
+
     CORS(app)
 
     app.config.update(config or {})
@@ -40,5 +40,18 @@ def create_app(config=None):
     @app.route('/health', methods=['GET'])
     def health():
         return jsonify({'status': 'ok'})
+
+    @app.get('/ready')
+    def ready():
+        if app.config.get('TESTING') or app.config.get('DB_TYPE') != 'postgres':
+            return jsonify(status='ok')
+        try:
+            with app.db.conn.cursor() as cursor:
+                cursor.execute('SELECT 1')
+            app.db.conn.commit()
+            return jsonify(status='ok')
+        except Exception:
+            app.db.conn.close()  # gunicorn.conf.py recycles this worker
+            return jsonify(status='unavailable'), 503
 
     return app

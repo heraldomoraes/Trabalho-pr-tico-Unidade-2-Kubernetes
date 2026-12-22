@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector: {app: backend}
+  ports:
+    - port: 5000
+      targetPort: 5000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  selector:
+    matchLabels: {app: backend}
+  template:
+    metadata:
+      labels: {app: backend}
+    spec:
+      automountServiceAccountToken: false
+      initContainers:
+        - name: wait-db
+          image: {{ .Values.images.db | quote }}
+          imagePullPolicy: {{ .Values.pullPolicy }}
+          command: ["sh", "-c", "until pg_isready -h db -U guess_game -d guess_game; do sleep 3; done"]
+          resources: {{- toYaml .Values.resources.db | nindent 12 }}
+      containers:
+        - name: backend
+          image: {{ .Values.images.backend | quote }}
+          imagePullPolicy: {{ .Values.pullPolicy }}
+          ports:
+            - containerPort: 5000
+          resources: {{- toYaml .Values.resources.backend | nindent 12 }}
+          env:
+            - {name: FLASK_DB_NAME, value: guess_game}
+            - {name: FLASK_DB_USER, value: guess_game}
+            - name: FLASK_DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: guess-db, key: password}
+            - {name: FLASK_DB_TYPE, value: postgres}
+            - {name: FLASK_DB_HOST, value: db}
+          startupProbe:
+            httpGet: {path: /health, port: 5000}
+            periodSeconds: 5
+            timeoutSeconds: 4
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: {path: /ready, port: 5000}
+            periodSeconds: 5
+            timeoutSeconds: 4
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /health, port: 5000}
+            periodSeconds: 15
+            timeoutSeconds: 4
+            failureThreshold: 5

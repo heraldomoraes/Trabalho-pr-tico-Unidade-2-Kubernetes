@@ -1,79 +1,64 @@
-# Guess Game com Docker Compose
+# Trabalho prático Unidade 2 Kubernetes
 
-Implementação do trabalho prático da Unidade 1 sobre o [Guess Game de fams](https://github.com/fams/guess_game), a partir do commit `2c159435e19104f7453e2e6001373ba891487de1`. O frontend usa Node.js 18 no build, e o backend roda com Python 3.12.
+**Aluno:** Heraldo Moraes • PUC Minas
 
-## Instalação e execução
+Migração do [Guess Game da Unidade I](https://github.com/heraldomoraes/guess-game-docker/tree/8f058f0) para K3D. Um jogador define a palavra e compartilha o identificador da partida. Outro envia palpites e recebe dicas sobre as letras. Use apenas palavras fictícias. O jogo armazena a palavra em Base64.
 
-1. Instale o Docker Desktop ou o Docker Engine com o plugin Docker Compose v2. No Docker Desktop, use containers Linux. Confirme a instalação com `docker version` e `docker compose version`.
-2. Clone este repositório pelo botão **Code** do GitHub e abra um terminal na raiz.
-3. Opcionalmente, copie `.env.example` para `.env` para definir versões, porta e credenciais locais.
-4. Execute:
+**Estado da validação local:** o frontend e o backend usam imagens importadas do arquivo `apps.tar` (fora do Git). A publicação no Docker Hub do aluno está pendente. Para repetir o teste local sem compilação, copie `C:\Users\HeraldoMoraes\u2-tools\apps.tar` do ProBook para a raiz do projeto na OVA. O PostgreSQL usa a [imagem oficial](https://hub.docker.com/_/postgres), baseada no [PostgreSQL](https://www.postgresql.org/about/licence/).
 
-   ```bash
-   docker compose up -d --build
-   docker compose ps
-   ```
+## Instalação com Helm
 
-5. Acesse **[http://localhost:8080](http://localhost:8080)**. Se configurar `HTTP_PORT`, use a porta escolhida. Na interface, crie uma partida, copie o código gerado e use-o para enviar um palpite.
-
-## Arquitetura
-
-| Serviço | Função |
-| --- | --- |
-| `frontend` | O build multiestágio compila o React com Node.js 18, usando `/api` como base. O NGINX serve o build e encaminha `/api/*` ao Flask, removendo o prefixo. |
-| `backend` | Duas réplicas executam a mesma aplicação Flask com Gunicorn na porta interna 5000. Ambas usam o Postgres para acessar as partidas. |
-| `db` | Postgres 16. O volume nomeado `postgres_data` mantém o diretório de dados separado do container. |
-
-A rede `web` liga o NGINX ao Flask. A rede interna `database` liga o Flask ao Postgres. Apenas a porta HTTP do NGINX é publicada no host.
-
-O NGINX usa round robin entre os endereços retornados pelo DNS interno do Docker para `backend`. A resolução periódica incorpora alterações de IP quando as réplicas são recriadas. A configuração usa o módulo upstream do NGINX, com suporte a resolução dinâmica a partir da versão 1.27.3. O proxy pode tentar outra réplica em caso de erro de conexão. Uma requisição POST já enviada ao backend segue a política padrão do NGINX para métodos não idempotentes.
-
-Os três serviços usam `restart: unless-stopped`, que reinicia containers cujo processo termina. O backend aguarda o Postgres aceitar conexões antes de iniciar. Se o Postgres cair com o jogo em execução, uma requisição pode falhar ao detectar a conexão perdida. O Gunicorn então substitui o worker para abrir uma nova conexão. O banco e o proxy são instâncias únicas, de modo que a indisponibilidade deles pode interromper o acesso temporariamente.
-
-## Verificação
-
-Os comandos abaixo usam um terminal Bash. No Windows, use Git Bash ou WSL.
+Use a OVA da disciplina ou Linux amd64 com Docker ativo, k3d 5.8.3, kubectl compatível com Kubernetes 1.31, Helm 3.18.6, Git e acesso à internet. Para os testes, use Bash, curl e sed. Execute os comandos na raiz desta cópia. Reserve as portas locais 16443 e 18082. Escolha um nome de cluster livre e mantenha os comandos na mesma sessão.
 
 ```bash
-url=http://localhost:8080
-curl -fsS "$url/" > /dev/null
-for i in 1 2 3 4; do
-  curl -fsS -D - -o /dev/null "$url/api/health" | grep -i '^X-Backend-Address:'
-done
-
-curl -fsS -H 'Content-Type: application/json' \
-  -d '{"password":"abcd"}' "$url/api/create"
+k3d cluster list
+k3d cluster create heraldo-u2-gg --api-port 127.0.0.1:16443 \
+  --image rancher/k3s:v1.31.5-k3s1 --k3s-arg '--disable=traefik@server:0' \
+  --kubeconfig-update-default=false --kubeconfig-switch-context=false --wait --timeout 5m
+export KUBECONFIG="$(k3d kubeconfig write heraldo-u2-gg)"
+kubectl get nodes
+kubectl -n kube-system rollout status deployment/metrics-server --timeout=5m
+docker cp apps.tar k3d-heraldo-u2-gg-server-0:/tmp/apps.tar
+docker exec k3d-heraldo-u2-gg-server-0 ctr -n k8s.io images import /tmp/apps.tar
+helm lint ./k8s
+helm template jogo ./k8s | grep '^kind:'
+helm upgrade --install jogo ./k8s -n jogo --create-namespace --wait --timeout 10m
+kubectl -n jogo get pods,svc,pvc,hpa
+kubectl -n jogo port-forward service/frontend 18082:80
 ```
 
-As chamadas de saúde devem mostrar dois endereços distintos. Copie o `game_id` obtido e use-o no comando abaixo. A resposta esperada é `{"result":"Correct"}`.
+Mantenha o processo aberto e visite [http://127.0.0.1:18082](http://127.0.0.1:18082). No segundo terminal, na mesma pasta, selecione o cluster novamente.
 
 ```bash
-game_id=COLE_O_ID
-curl -fsS -H 'Content-Type: application/json' \
-  -d '{"guess":"abcd"}' "$url/api/guess/$game_id"
+export KUBECONFIG="$(k3d kubeconfig write heraldo-u2-gg)"
+kubectl -n jogo top pods
+bash k8s/teste.sh
+bash k8s/teste.sh --persistencia
+kubectl -n jogo wait --for=jsonpath='{.status.currentReplicas}'=1 hpa/backend --timeout=5m
+bash k8s/carga.sh
 ```
 
-Para confirmar a persistência, execute `docker compose down`, suba o projeto novamente com `docker compose up -d` e repita o palpite com o mesmo ID. A opção `down -v` remove o volume e apaga as partidas.
+Confira as [evidências de execução](k8s/evidencias/). O primeiro teste exige HTML, prontidão, palpite incorreto e acerto. O segundo interrompe brevemente **apenas o banco do laboratório** e exige novo acerto na mesma partida após a troca do pod. A carga usa três clientes por 90 segundos no NGINX e acompanha o HPA a cada 15 segundos. Aguarde a primeira coleta se aparecer `<unknown>`. Confira os eventos SuccessfulRescale com `kubectl -n jogo describe hpa backend`. A redução depende de cair a média de CPU e expirar a janela de estabilização de 60 segundos.
 
-Para observar o balanceamento com uma réplica fora do ar, execute `docker stop "$(docker compose ps -q backend | tail -n 1)"`. Repita a consulta de saúde e restaure a configuração com `docker compose up -d backend`. Para testar a política de reinício com o processo em execução há pelo menos 10 segundos, use `docker compose exec --index 1 backend kill -TERM 1` e verifique a recuperação com `docker compose ps`.
+## Componentes
 
-## Atualizações
+- **Frontend** — React compilado com Node 18 e servido por NGINX na porta 80. A rota `/api/` remove o prefixo e encaminha ao Service backend:5000 por DNS do cluster. O restante usa fallback para index.html. Nenhum Ingress é necessário.
+- **Backend** — Flask em Python 3.12 com Gunicorn. Um init container espera o PostgreSQL. A rota /health verifica o processo e a nova /ready executa SELECT 1. Retiramos a impressão da configuração para evitar expor credenciais. A lógica do jogo e o React foram preservados.
+- **Banco** — PostgreSQL 16 Alpine, Service db:5432, uma réplica com estratégia Recreate, PVC ReadWriteOnce de 1 GiB pelo provisionador local-path do K3s e pg_isready. O volume sobrevive à substituição do pod. O Secret guess-db recebe senha aleatória durante a instalação e é reutilizado nos upgrades. Não edite nem exclua o Secret isoladamente.
+- **K3s** — CoreDNS resolve os nomes dos três Services ClusterIP. O metrics-server fornece CPU ao HPA autoscaling/v2. Os três Deployments têm sondas de inicialização, prontidão e vida, além de reservas e limites de CPU e memória.
 
-Edite `.env` e aplique apenas o serviço desejado.
+## Ajustes e manutenção
 
-| Componente | Variável de versão | Imagem publicada |
-| --- | --- | --- |
-| Flask | `BACKEND_VERSION` | Configure `BACKEND_IMAGE` com o nome no registro. |
-| React e NGINX | `FRONTEND_VERSION` | Configure `FRONTEND_IMAGE` com o nome no registro. |
-| Postgres | `POSTGRES_VERSION` | Use uma tag compatível com o volume existente. |
+Uma instalação por namespace, pois os nomes são fixos. Em [values.yaml](k8s/values.yaml), `images` define as referências completas, `pullPolicy` controla a obtenção das imagens, `storage` define o tamanho inicial e `resources` dimensiona cada componente. O HPA usa `hpa.min` (1), `hpa.max` (4) e `hpa.cpu` (60% dos 50m solicitados por pod, ou 30m). Para atualizar, altere as tags para versões já publicadas e repita o comando helm upgrade --install. Mantenha a versão principal do PostgreSQL salvo migração planejada.
 
-Para uma imagem publicada, substitua `SERVICO` por `backend`, `frontend` ou `db`:
+Para encerrar o acesso, pressione Ctrl+C no port-forward. Para pausar, use `k3d cluster stop heraldo-u2-gg` e retome com `k3d cluster start heraldo-u2-gg`. Para descartar definitivamente o laboratório e suas partidas, execute somente `k3d cluster delete heraldo-u2-gg`.
 
-```bash
-docker compose pull SERVICO
-docker compose up -d --no-build SERVICO
-```
+## Resultados locais
 
-Para gerar uma nova versão local do Flask ou do frontend, ajuste a tag e execute `docker compose up -d --build backend` ou `docker compose up -d --build frontend`. Para atualizar a imagem base do runtime ou do NGINX, ajuste o `FROM` do Dockerfile correspondente antes de gerar a nova imagem. Alterações de versão principal do Postgres exigem backup e migração dos dados. Alterar `POSTGRES_PASSWORD` depois de inicializar o volume exige também atualizar a senha da função no banco. A senha da configuração padrão é destinada ao ambiente local do trabalho.
+No ProBook, o release jogo passou pelo Helm e a entrada HTTP na porta 18082 retornou 200. A partida FGV1zEMJ continuou acessível após a troca do pod db. Após a estabilização inicial, o teste de 90 segundos mostrou a sequência 1 → 3 → 4 → 2 → 1 réplicas, com até 196% da CPU solicitada. Os avisos de falta de métricas no começo são anteriores à primeira amostra de CPU.
 
-Para enviar a atividade, use a URL do repositório no GitHub. A URL local acima serve para executar e avaliar o jogo após subir o Compose.
+- [Versões, instalação e recursos](k8s/evidencias/ambiente.txt) — a última linha é o SHA-256 de apps.tar.
+- [Partida e PVC antes e depois](k8s/evidencias/partida.txt)
+- [Amostras de CPU, réplicas e eventos](k8s/evidencias/hpa.txt)
+
+O ensaio usou PowerShell e Git Bash com a API do cluster em 127.0.0.1:32768. O roteiro da OVA fixa 16443 para evitar a correção manual da porta dinâmica. A execução na OVA e o download público das imagens da aplicação ainda não foram validados.

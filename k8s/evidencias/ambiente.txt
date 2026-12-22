@@ -1,0 +1,43 @@
+k3d version v5.8.3
+k3s version v1.31.5-k3s1 (default)
+v3.18.6+gb76a950
+==> Linting ./k8s
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+kind: Secret
+kind: PersistentVolumeClaim
+kind: Service
+kind: Service
+kind: Service
+kind: Deployment
+kind: Deployment
+kind: Deployment
+kind: HorizontalPodAutoscaler
+NAME: jogo
+LAST DEPLOYED: Tue Dec 22 14:57:17 2026
+NAMESPACE: jogo
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NAME                         STATUS   ROLES                  AGE   VERSION
+k3d-heraldo-u2-gg-server-0   Ready    control-plane,master   11m   v1.31.5+k3s1
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-774c7d6b55-dkwl6    1/1     Running   0          6m1s
+pod/db-645bf79465-rpdp5         1/1     Running   0          4m12s
+pod/frontend-54db5c876b-tn97g   1/1     Running   0          6m1s
+
+NAME                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/pgdata   Bound    pvc-2880347c-4d3e-4574-abfb-e5517aaaa88b   1Gi        RWO            local-path     <unset>                 6m1s
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/backend    ClusterIP   10.43.71.54    <none>        5000/TCP   6m1s
+service/db         ClusterIP   10.43.7.45     <none>        5432/TCP   6m1s
+service/frontend   ClusterIP   10.43.120.68   <none>        80/TCP     6m1s
+NAME                        CPU(cores)   MEMORY(bytes)
+backend-774c7d6b55-dkwl6    1m           53Mi
+db-645bf79465-rpdp5         18m          21Mi
+frontend-54db5c876b-tn97g   1m           7Mi
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 2%/60%   1         4         1          6m2s
+D869CBEBFA331D1C2D29F62CDF3A176B0B9F287FCDB3796AAE8A0A4644310B15
